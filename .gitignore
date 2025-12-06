@@ -1,0 +1,3 @@
+.idea
+/ngrinder-agent/agent
+/ngrinder-controller/*.war

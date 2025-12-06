@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  ngrinder-controller:
+    container_name: ngrinder-controller-arm
+
+    build:
+      context: ./ngrinder-controller
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "8080:8080"
+      - "12000-12009:12000-12009"
+      - "16001:16001"
+    networks:
+      - ngrinder
+
+  ngrinder-agent:
+    container_name: ngrinder-agent-arm
+    depends_on:
+      - ngrinder-controller
+    build:
+      context: ./ngrinder-agent
+      dockerfile: Dockerfile
+    restart: always
+
+    networks:
+      - ngrinder
+networks:
+  ngrinder:
+    driver: bridge
